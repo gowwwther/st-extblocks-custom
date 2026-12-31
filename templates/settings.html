@@ -1,0 +1,185 @@
+<div class="extblocks_settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>ExtBlocks</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+
+
+        <div class="inline-drawer-content">
+			<label class="flex-container">
+				<input type="checkbox" id="extblocks_is_enabled"><span>Enable ExtBlocks</span>
+			</label>
+
+            <div class="ExtBlocks-preset">
+                <strong for="ExtBlocks-preset-actions">
+                    ExtBlocks Preset:
+                </strong>
+                <div class="ExtBlocks-preset-actions">
+                    <select id="ExtBlocks-preset-list" class="text_pole"></select>
+                    <div class="ExtBlocks-preset-add menu_button menu_button_icon fa-solid fa-plus" id="ExtBlocks-preset-new" title="Create new ExtBlocks set"></div>
+                    <div class="ExtBlocks-preset-add menu_button menu_button_icon fa-solid fa-file-import" id="ExtBlocks-preset-import" title="Import ExtBlocks set"></div>
+                    <input type="file" id="ExtBlocks-preset-importFile" accept=".json" hidden>
+                    <div class="ExtBlocks-preset-add menu_button menu_button_icon fa-solid fa-file-export" id="ExtBlocks-preset-export" title="Export ExtBlocks set"></div>
+                    <div class="ExtBlocks-preset-del menu_button menu_button_icon fa-solid fa-trash redWarningBG" id="ExtBlocks-preset-delete" title="Delete ExtBlocks set"></div>
+                </div>
+            </div>
+
+            <div id="ExtBlocks-proxy-toggle" class="menu_button menu_button_icon" title="Proxy settings, temperature, system prompt, etc.">
+                <i class="fa-solid fa-cog"></i>
+                <span>API Settings</span>
+            </div>
+
+            <div id="ExtBlocks-copy-debug-report" class="menu_button menu_button_icon" title="Copy a safe ExtBlocks debug report">
+                <i class="fa-solid fa-bug"></i>
+                <span>Copy Debug Report</span>
+            </div>
+
+            <div id="ExtBlocks-proxy" style="display:none;">
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-api-preset">
+                        API Preset:
+                    </label>
+                    <select id="ExtBlocks-api-preset" class="text_pole">
+                        <option value="big">Big</option>
+                        <option value="medium">Medium</option>
+                        <option value="small">Small</option>
+                    </select>
+                </div>
+
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-proxy-connection-profile">
+                        Connection Profile:
+                    </label>
+                    <div class="flex-container">
+                        <select id="ExtBlocks-proxy-connection-profile" class="text_pole"></select>
+                        <div id="ExtBlocks-proxy-connection-profile-refresh" class="menu_button menu_button_icon fa-solid fa-arrows-rotate" title="Refresh connection profiles list"></div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="flex-container">
+                    <input type="checkbox" id="ExtBlocks-proxy-stream"><span>Stream</span>
+                </div>
+
+                <hr>
+
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-proxy-temperature">
+                        Temperature:
+                    </label>
+                    <input id="ExtBlocks-proxy-temperature" class="text_pole" type="number" min="0" max="2.0" step="0.01">
+                </div>
+
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-proxy-temperature">
+                        Top P:
+                    </label>
+                    <input id="ExtBlocks-proxy-topp" class="text_pole" type="number" min="0" max="1.0" step="0.01">
+                </div>
+
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-proxy-temperature">
+                        Max Tokens:
+                    </label>
+                    <input id="ExtBlocks-proxy-maxtokens" class="text_pole" type="number" min="0" step="1">
+                </div>
+
+                <div class="flex-container flexFlowColumn">
+                    <label for="ExtBlocks-proxy-reasoningeffort">
+                        Reasoning Effort:
+                    </label>
+                    <select id="ExtBlocks-proxy-reasoningeffort" class="text_pole">
+                        <option value="auto">Auto</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="min">Min</option>
+                        <option value="max">Max</option>
+                    </select>
+                    <small class="ExtBlocks-effort-hint">Действует на блоки с этой батарейкой. При Auto уровень выбирает API.</small>
+                    <button type="button" class="menu_button" id="ExtBlocks-effort-all"
+                        title="Скопировать только уровень Reasoning Effort в Big, Medium и Small">Применить ко всем трём</button>
+                </div>
+
+                <hr>
+
+                <label class="flex-container">
+                    <input type="checkbox" id="ExtBlocks-enable-jb"><span>Enable confirmation JB</span>
+                </label>
+
+                <hr>
+            
+            </div>
+
+            <hr>
+
+            <div id="ExtBlocks-blocks-global">
+                <div>
+                    <strong>Preset blocks:</strong>
+                </div>
+                <div class="flex-container">
+                    <div id="ExtBlocks-blocks-global-openeditor" class="menu_button menu_button_icon" title="New generated block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ G-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-global-openaccumulationeditor" class="menu_button menu_button_icon" title="New accumulation block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ A-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-global-openscripteditor" class="menu_button menu_button_icon" title="New script block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ S-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-global-import" class="menu_button menu_button_icon">
+                        <i class="fa-solid fa-file-import"></i>
+                        <small>Import</small>
+                    </div>
+                    <input type="file" id="ExtBlocks-blocks-global-import-file" hidden accept="*.json" multiple />
+                </div>
+
+                <div class="ExtBlocks-block-filters" role="group" aria-label="Фильтр блоков пресета">
+                    <button type="button" data-view="all" aria-pressed="true" aria-controls="ExtBlocks-blocks-global-list">
+                        Все <span class="ExtBlocks-count">0</span>
+                    </button>
+                    <button type="button" data-view="favorites" aria-pressed="false" aria-controls="ExtBlocks-blocks-global-list">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i> Избранное <span class="ExtBlocks-count">0</span>
+                    </button>
+                </div>
+                <div id="ExtBlocks-favorites-empty" role="status" hidden>Во вкладке «Все» нажми на звёздочку рядом с нужным блоком.</div>
+                <div id="ExtBlocks-blocks-global-list" class="flex-container ExtBlocks-blocks-container flexFlowColumn"></div>
+            </div>
+
+            <hr>
+
+            <div id="ExtBlocks-blocks-scoped">
+                <div>
+                    <strong title="Blocks embedded in the сurrent card.">Embedded blocks:</strong>
+                </div>
+                <div class="flex-container">
+                    <div id="ExtBlocks-blocks-scoped-openeditor" class="menu_button menu_button_icon" title="New generated block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ G-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-scoped-openaccumulationeditor" class="menu_button menu_button_icon" title="New accumulation block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ A-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-scoped-openscripteditor" class="menu_button menu_button_icon" title="New script block">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <small>+ S-Block</small>
+                    </div>
+                    <div id="ExtBlocks-blocks-scoped-import" class="menu_button menu_button_icon">
+                        <i class="fa-solid fa-file-import"></i>
+                        <small>Import</small>
+                    </div>
+                    <input type="file" id="ExtBlocks-blocks-scoped-import-file" hidden accept="*.json" multiple />
+                </div>
+
+                <div id="ExtBlocks-blocks-scoped-list" class="flex-container ExtBlocks-blocks-container flexFlowColumn"></div>
+            </div>
+
+        </div>
+    </div>
+</div>

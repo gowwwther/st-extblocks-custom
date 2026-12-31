@@ -1,0 +1,884 @@
+.extblocks_settings .menu_button,
+.ExtBlocks-editor .menu_button {
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ExtBlocks-editor-context-list-label .menu_button {
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+}
+
+.ExtBlocks-editor-context-list-label {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+}
+
+.ExtBlocks-editor-context-list-label > .ExtBlocks-editor-context-list-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5em;
+}
+
+.extblocks_settings .checkbox {
+    align-items: center;
+}
+
+.ExtBlocks-editor-context-container, .ExtBlocks-blocks-container {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.ExtBlocks-blocks-container {
+    height: 100%;
+}
+
+.ExtBlocks-editor-context-container {
+    flex: 1;
+}
+
+.ExtBlocks-blocks-container:empty::after {
+    content: "No blocks found";
+    font-size: 0.95em;
+    opacity: 0.7;
+    display: block;
+    text-align: center;
+}
+
+.ExtBlocks-editor-context-container:empty::after {
+    content: "No items found";
+    font-size: 0.95em;
+    opacity: 0.7;
+    display: block;
+    text-align: center;
+}
+
+.ExtBlocks-editor-context-item-label {
+    align-items: center;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    padding: 0 10px 0 5px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    min-width: 0;
+    gap: 8px;
+    touch-action: pan-y;
+}
+
+.drag-handle {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.ExtBlocks_editor_context_item_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ExtBlocks-editor-context-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ExtBlocks-editor-context-item-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.5ch;
+    padding: 3px 6px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 999px;
+    font-size: 0.75em;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.ExtBlocks-editor-context-item-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8em;
+    height: 1.8em;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 999px;
+    font-size: 0.8em;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+.ExtBlocks-editor-context-item-role.is-hidden {
+    display: none;
+}
+
+.ExtBlocks-preset {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+}
+.ExtBlocks-preset > .ExtBlocks-preset-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5em;
+}
+
+#ExtBlocks-proxy-toggle {
+    margin-bottom: 10px;
+}
+
+#ExtBlocks-editor-template {
+    height: 100%;
+}
+
+.ExtBlocks-editor {
+    height: 100%;
+}
+
+.ExtBlocks-editor-header {
+    height: 4%;
+}
+
+.ExtBlocks-editor-body {
+    height: 75vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ExtBlocks-editor-tabs {
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.ExtBlocks-editor-tab {
+    flex: 1;
+    max-width: 200px;
+    gap: 8px;
+}
+
+.ExtBlocks-editor-tab small,
+.ExtBlocks-editor-tab span,
+.ExtBlocks-editor-tab i {
+    pointer-events: none;
+}
+
+.ExtBlocks-editor-tab-content {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+}
+
+#ExtBlocks-editor-tab-context.ExtBlocks-editor-tab-content {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ExtBlocks-editor-settings {
+    width: 100%;
+}
+
+.ExtBlocks-editor-context {
+    width: 100%;
+    flex: 1;
+    height: 100%;
+    gap: 10px;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ExtBlocks-editor-context-list-pane {
+    width: 40%;
+    height: 100%;
+    border-right: 1px solid var(--SmartThemeBorderColor);
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ExtBlocks-editor-context-editor-pane {
+    width: 65%;
+    height: 100%;
+    padding-left: 10px;
+    overflow-y: auto;
+    min-height: 0;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.ExtBlocks-editor-context-builder {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ExtBlocks-scripteditor-settings {
+    width: 70%;
+}
+
+.ExtBlocks-scripteditor-settings code {
+    border: none !important;
+}
+
+.ExtBlocks-scripteditor-states {
+    width: 30%;
+}
+
+.ExtBlocks-block-label {
+    align-items: center;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    padding: 0 5px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+}
+.ExtBlocks-block-icon {
+    width: 15px;
+    text-align: center;
+}
+
+.ExtBlocks-block-label:has(.disable_ExtBlocks:checked) .ExtBlocks_block_name,
+.ExtBlocks-editor-context-item-label:has(.disable_ExtBlocks:checked) .ExtBlocks_editor_context_item_name {
+    text-decoration: line-through;
+    filter: grayscale(0.5);
+}
+
+input.disable_ExtBlocks {
+    display: none !important;
+}
+
+.ExtBlocks-toggler {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ExtBlocks-toggle-off {
+    cursor: pointer;
+    opacity: 0.5;
+    filter: grayscale(0.5);
+    transition: opacity 0.2s ease-in-out;
+}
+
+.ExtBlocks-toggle-off:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.ExtBlocks-toggle-on {
+    cursor: pointer;
+}
+
+.disable_ExtBlocks:checked ~ .ExtBlocks-toggle-off {
+    display: block;
+}
+
+.disable_ExtBlocks:checked ~ .ExtBlocks-toggle-on {
+    display: none;
+}
+
+.disable_ExtBlocks:not(:checked) ~ .ExtBlocks-toggle-off {
+    display: none;
+}
+
+.disable_ExtBlocks:not(:checked) ~ .ExtBlocks-toggle-on {
+    display: block;
+}
+
+.ExtBlocks-editor-context-item-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.ExtBlocks-editor-context-item-buttons .menu_button,
+.ExtBlocks-preset-context-item-add.menu_button {
+    font-family: inherit;
+    font-size: var(--main_font_size);
+}
+
+.ExtBlocks-preset-context-item-save,
+.ExtBlocks-preset-context-item-exit {
+    flex: none;
+    cursor: pointer;
+}
+
+#ExtBlocks-editor-context-editor-fields,
+.ExtBlocks-editor-context-container {
+    min-height: 0;
+    min-width: 0;
+}
+
+.ExtBlocks-editor-context-container {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+@media (max-width: 768px) {
+    #ExtBlocks-editor-tab-context.ExtBlocks-editor-tab-content {
+        overflow-y: auto;
+    }
+
+    .ExtBlocks-editor-context {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+
+    .ExtBlocks-editor-context-list-pane,
+    .ExtBlocks-editor-context-editor-pane {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border-right: none;
+    }
+
+    .ExtBlocks-editor-context-list-pane {
+        gap: 10px;
+        border-bottom: 1px solid var(--SmartThemeBorderColor);
+        padding-bottom: 14px;
+    }
+
+    .ExtBlocks-editor-context-editor-pane {
+        margin-top: 2px;
+        overflow-y: visible;
+        padding-top: 12px;
+        border-top: 1px solid var(--SmartThemeBorderColor);
+    }
+
+    .ExtBlocks-editor-context-container {
+        flex: 0 1 auto;
+        min-height: 180px;
+        max-height: 32dvh;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-right: 4px;
+    }
+
+    #ExtBlocks-editor-context-editor-empty,
+    #ExtBlocks-editor-context-editor-fields {
+        width: 100%;
+    }
+
+    #ExtBlocks-editor-context-editor-fields {
+        padding-top: 2px;
+    }
+
+    .ExtBlocks-editor-context-list-label {
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5em;
+        flex-wrap: wrap;
+    }
+
+    .ExtBlocks-editor-context-item-label {
+        padding: 0 6px 0 4px;
+        gap: 6px;
+    }
+
+    .ExtBlocks_editor_context_item_name {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-height: 1.2;
+    }
+
+    .ExtBlocks-editor-context-item-actions {
+        gap: 4px;
+    }
+
+    .ExtBlocks-editor-context-item-actions .menu_button {
+        min-width: 28px;
+        justify-content: center;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .ExtBlocks-editor-context-item-type {
+        min-width: 4.25ch;
+        padding: 3px 5px;
+        font-size: 0.7em;
+    }
+
+    .ExtBlocks-editor-context-item-role {
+        width: 1.7em;
+        height: 1.7em;
+        font-size: 0.75em;
+    }
+
+    .ExtBlocks-preset-context-item-add {
+        align-self: stretch;
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    .ExtBlocks-editor-context-item-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ExtBlocks-preset-context-item-save,
+    .ExtBlocks-preset-context-item-exit {
+        flex: 1 1 160px;
+        justify-content: center;
+    }
+}
+
+.ExtBlocks-storage {
+    height: 80dvh;
+}
+
+.custom-menu-button {
+    color: var(--SmartThemeBodyColor);
+    width: 100%;
+    background-color: var(--SmartThemeBlurTintColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    padding: 3px 5px;
+    cursor: pointer;
+    margin: 5px 0;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.custom-menu-button:hover,
+.custom-menu-button.active {
+    background-color: var(--white30a);
+}
+
+.custom-menu-button .custom-cyoa-option-value {
+    display: none;
+}
+
+.flex-container > #ExtBlocks-proxy-connection-profile.text_pole {
+    width: auto;
+    flex-grow: 1;
+}
+
+#ExtBlocks-proxy-connection-profile-refresh {
+    margin-left: 0.5em;
+}
+
+#extblocks_wand_button {
+    cursor: pointer;
+}
+
+.ExtBlocks-wand-popup {
+    width: 100%;
+    max-height: 82dvh;
+    overflow-y: auto;
+}
+
+.ExtBlocks-wand-popup .extblocks_settings {
+    width: 100%;
+}
+
+.ExtBlocks-wand-popup .inline-drawer-header {
+    display: none;
+}
+
+.ExtBlocks-wand-popup .inline-drawer-content {
+    display: block !important;
+}
+
+.ExtBlocks-wand-editor-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 8px;
+    background: var(--SmartThemeBlurTintColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+}
+
+.ExtBlocks-wand-editor-bar .menu_button {
+    width: fit-content;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ExtBlocks-wand-inline-panel {
+    padding: 4px 0 12px;
+}
+
+.ExtBlocks-wand-inline-panel p {
+    margin: 8px 0 12px;
+}
+
+@media (max-width: 600px) {
+    .ExtBlocks-wand-popup {
+        max-height: 78dvh;
+    }
+}
+
+.ExtBlocks-editor-message-holder {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    text-shadow: 0px 0px calc(var(--shadowWidth) * 1px) transparent !important;
+}
+
+.ExtBlocks-editor-message-syntax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    pointer-events: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow: hidden;
+    background: transparent;
+    color: var(--SmartThemeBodyColor);
+    font-family: var(--mono_font);
+    font-size: var(--main_font_size);
+    line-height: 1.5;
+    border: 1px solid transparent;
+    text-align: left;
+    display: block;
+}
+
+.ExtBlocks-editor-message-syntax-inner {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent !important;
+    padding: 0 !important;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.ExtBlocks-scripteditor-script {
+    position: relative;
+    background: transparent !important;
+    color: transparent !important;
+    caret-color: var(--SmartThemeBodyColor);
+    font-family: var(--mono_font) !important;
+    font-size: var(--main_font_size) !important;
+    line-height: 1.5 !important;
+    padding: 5px 10px !important;
+    resize: vertical;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    z-index: 1;
+    border: 1px solid var(--SmartThemeBorderColor) !important;
+    text-shadow: 0px 0px calc(var(--shadowWidth) * 1px) transparent !important;
+}
+
+.ExtBlocks-scripteditor-script::selection {
+    background: var(--SmartThemeQuoteColor);
+    color: white;
+}
+
+.extblocks-autocomplete-popup {
+    position: fixed;
+    z-index: 10000;
+    background: var(--grey30);
+    border: 1px solid var(--grey60);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    max-height: 200px;
+    max-width: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+    min-width: 200px;
+    display: none;
+}
+
+.extblocks-autocomplete-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: var(--mono-font);
+    font-size: 0.9em;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+.extblocks-autocomplete-item:hover,
+.extblocks-autocomplete-item.selected {
+    background: var(--grey60);
+    color: var(--white);
+}
+
+.Extblocks-selection-rewrite.active {
+    color: var(--SmartThemeQuoteColor);
+}
+
+.extblocks-selection-popup {
+    position: fixed;
+    z-index: 10001;
+    background: var(--SmartThemeBlurTintColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    width: 300px;
+    padding: 10px;
+    color: var(--SmartThemeBodyColor);
+}
+
+.extblocks-selection-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--SmartThemeBorderColor);
+    padding-bottom: 5px;
+    cursor: move;
+    user-select: none;
+}
+
+.extblocks-selection-popup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.extblocks-selection-popup-body label {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.extblocks-selection-popup-body textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.extblocks-selection-popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+#extblocks-selection-popup-close {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+#extblocks-selection-popup-close:hover {
+    opacity: 1;
+}
+
+.extblocks-selection-text-details {
+    margin-bottom: 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.extblocks-selection-text-details summary {
+    cursor: pointer;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.extblocks-selection-text-preview {
+    font-size: 0.85em;
+    max-height: 100px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-top: 5px;
+    padding: 5px;
+    background: var(--black30a);
+    border-radius: 3px;
+}
+/* Preset blocks — the same list in both views, including disabled blocks. */
+#ExtBlocks-blocks-global {
+    container-type: inline-size;
+}
+
+.extblocks_settings .ExtBlocks-block-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 5px;
+    border-radius: 9px;
+    padding: 3px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    background: var(--SmartThemeBlurTintColor);
+}
+
+.extblocks_settings .ExtBlocks-block-filters button,
+.extblocks_settings .ExtBlocks-favorite {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.extblocks_settings .ExtBlocks-block-filters button {
+    gap: 0.42em;
+    font-size: 0.93em;
+    padding: 0.34em 0.7em;
+    min-height: 32px;
+    opacity: 0.8;
+}
+
+.extblocks_settings .ExtBlocks-block-filters button[aria-pressed="true"] {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    opacity: 1;
+}
+
+.ExtBlocks-block-filters button[aria-pressed="true"] i,
+.extblocks_settings .ExtBlocks-favorite[aria-pressed="true"] {
+    color: #ffca60;
+}
+
+.ExtBlocks-block-filters .fa-star {
+    font-size: 0.85em;
+}
+
+.ExtBlocks-count {
+    font-size: 0.86em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.82;
+}
+
+.extblocks_settings .ExtBlocks-favorite {
+    padding: 4px;
+    width: 30px;
+    height: 32px;
+    margin: 0;
+}
+
+.ExtBlocks-favorite svg {
+    width: 1.16em;
+    height: 1.16em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.ExtBlocks-favorite[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.ExtBlocks-favorite[aria-pressed="false"] svg {
+    opacity: 0.65;
+}
+
+.extblocks_settings .ExtBlocks-block-filters button:hover,
+.extblocks_settings .ExtBlocks-favorite:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.extblocks_settings .ExtBlocks-block-filters button:focus-visible,
+.extblocks_settings .ExtBlocks-favorite:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+#ExtBlocks-blocks-global-list.ExtBlocks-favorites-only > .ExtBlocks-block-label:not(.ExtBlocks-is-favorite),
+#ExtBlocks-blocks-global-list.ExtBlocks-favorites-only .drag-handle,
+#ExtBlocks-blocks-global-list.ExtBlocks-favorites-only:empty::after {
+    display: none;
+}
+
+#ExtBlocks-favorites-empty:not([hidden]) {
+    font-size: 0.92em;
+    padding: 12px 4px 2px;
+    opacity: 0.8;
+}
+
+#ExtBlocks-blocks-global-list .ExtBlocks_block_name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.25;
+    padding: 4px 0;
+}
+
+#ExtBlocks-blocks-global-list .ExtBlocks-row-actions {
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.extblocks_settings .ExtBlocks-effort-hint {
+    opacity: 0.8;
+}
+
+.extblocks_settings #ExtBlocks-effort-all {
+    font: inherit;
+    font-size: 0.9em;
+    max-width: 100%;
+    min-height: 32px;
+    margin: 2px 0 5px;
+}
+
+.extblocks_settings #ExtBlocks-effort-all:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+@container (max-width: 460px) {
+    #ExtBlocks-blocks-global-list .ExtBlocks-block-label {
+        flex-wrap: wrap;
+        gap: 2px 4px;
+        padding: 3px 5px;
+    }
+    #ExtBlocks-blocks-global-list .ExtBlocks_block_name {
+        flex: 1 1 40%;
+    }
+    #ExtBlocks-blocks-global-list .ExtBlocks-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+    #ExtBlocks-blocks-global-list .ExtBlocks-row-actions .menu_button {
+        margin: 0;
+        min-width: 33px;
+        min-height: 31px;
+    }
+    #ExtBlocks-blocks-global-list .ExtBlocks-row-actions .checkbox {
+        margin: 0 auto 0 4px;
+        min-height: 31px;
+    }
+}
