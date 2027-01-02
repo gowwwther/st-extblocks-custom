@@ -11,6 +11,7 @@ import { MacroService } from '../services/MacroService.js';
 import { BlockService } from '../services/BlockService.js';
 import { CommandService } from '../services/CommandService.js';
 import { DebugService } from '../services/DebugService.js';
+import { ConnectionUI } from './ConnectionUI.js';
 import { MainUI } from './MainUI.js';
 import { ApiService } from '../services/ApiService.js';
 import { GeneratedEditor } from './editors/GeneratedEditor.js';
@@ -44,6 +45,7 @@ export const SettingsUI = {
      * Sets up all event listeners for the settings panel.
      */
     async setupListeners() {
+        ConnectionUI.bind();
         const openEditor = async (editorFunc, isScoped) => {
             if (typeof extStates.openQuickPanelEditor === 'function') {
                 await extStates.openQuickPanelEditor(editorFunc, false, isScoped);
@@ -185,7 +187,6 @@ export const SettingsUI = {
             const value = $('#ExtBlocks-proxy-connection-profile').val();
             const previousProfileName = extStates.api_preset.connection_profile;
             extStates.api_preset.connection_profile = value;
-            extStates.connection_profile = extensionSettings.connectionManager.profiles.find(profile => profile.name === value);
             if (value !== previousProfileName) {
                 DebugService.clearRuntimeHistory();
             }

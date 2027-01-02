@@ -52,13 +52,16 @@ function summarizeProfile(profile, profiles = []) {
 }
 
 function summarizeApiPreset(name, preset, profiles) {
-    const matches = preset ? getProfileMatches(preset.connection_profile, profiles) : [];
+    const direct = preset?.connection_mode === 'direct';
+    const matches = preset && !direct ? getProfileMatches(preset.connection_profile, profiles) : [];
     const profile = matches[0];
 
     return {
         name,
         exists: Boolean(preset),
-        connection_profile_name: preset?.connection_profile ?? '',
+        connection_mode: preset?.connection_mode,
+        direct_model: direct ? preset.direct?.model : undefined,
+        connection_profile_name: direct ? '' : preset?.connection_profile ?? '',
         connection_profile_found: Boolean(profile),
         duplicate_connection_profile_names: matches.length,
         stream: Boolean(preset?.stream),
@@ -231,7 +234,8 @@ export const DebugService = {
     recordRequest({ apiPresetName, preset, connectionProfile, ccSource, generateData }) {
         const context = getContext();
         const profiles = context.extensionSettings?.connectionManager?.profiles ?? [];
-        const requestedProfileName = preset?.connection_profile ?? '';
+        const direct = preset?.connection_mode === 'direct';
+        const requestedProfileName = direct ? '' : preset?.connection_profile ?? '';
         const profileMatches = getProfileMatches(requestedProfileName, profiles);
         const requestSecretId = generateData.secret_id;
         const profileSecretId = connectionProfile?.['secret-id'];
@@ -241,11 +245,12 @@ export const DebugService = {
         this.lastRequest = {
             time: new Date().toISOString(),
             api_preset_name: apiPresetName || context.extensionSettings?.ExtBlocks?.active_api_preset || '',
+            connection_mode: preset?.connection_mode,
             preset_connection_profile_name: requestedProfileName,
             preset_connection_profile_found: profileMatches.length > 0,
             preset_connection_profile_duplicate_count: profileMatches.length,
             resolved_profile_name: connectionProfile?.name ?? '',
-            resolved_profile_matches_preset: connectionProfile?.name === requestedProfileName,
+            resolved_profile_matches_preset: direct ? undefined : connectionProfile?.name === requestedProfileName,
             source: ccSource,
             model: generateData.model,
             stream: Boolean(generateData.stream),
@@ -253,9 +258,9 @@ export const DebugService = {
             include_reasoning: generateData.include_reasoning,
             max_tokens: generateData.max_tokens,
             temperature: generateData.temperature,
-            custom_url: safeUrl(generateData.custom_url),
+            custom_url: direct ? undefined : safeUrl(generateData.custom_url),
             has_custom_url: hasValue(generateData.custom_url),
-            has_secret_id: hasValue(requestSecretId),
+            has_secret_id: hasValue(requestSecretId) || hasValue(generateData.custom_auth?.credential?.id),
             secret_id_matches_profile: hasValue(requestSecretId) && hasValue(profileSecretId) && requestSecretId === profileSecretId,
             has_custom_include_headers: hasValue(generateData.custom_include_headers),
             has_custom_include_body: hasValue(generateData.custom_include_body),

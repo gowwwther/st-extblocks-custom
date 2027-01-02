@@ -7,7 +7,7 @@ import { ApiService } from './ApiService.js';
 import { MainUI } from '../ui/MainUI.js';
 import { SettingsUI } from '../ui/SettingsUI.js';
 
-const { uuidv4, saveSettingsDebounced, extensionSettings } = SillyTavern.getContext();
+const { saveSettingsDebounced, extensionSettings } = SillyTavern.getContext();
 
 const REQUIRED_API_PRESETS = ['big', 'medium', 'small'];
 
@@ -150,7 +150,7 @@ export const SettingsService = {
         for (const presetName in extBlocksSettings.api_presets) {
             const preset = extBlocksSettings.api_presets[presetName];
             if ('chat_completion_source' in preset || 'proxy_preset' in preset || 'model' in preset) {
-                const defaultProfile = extensionSettings.connectionManager.profiles[0];
+                const defaultProfile = extensionSettings.connectionManager?.profiles?.[0];
                 if (defaultProfile) {
                     preset.connection_profile = defaultProfile.name;
                     migration_done = true;
@@ -162,6 +162,8 @@ export const SettingsService = {
                 delete preset.model;
             }
 
+            // Preserve existing choices. No Connection Manager profile is required.
+            preset.connection_mode ??= preset.connection_profile ? 'profile' : 'direct';
             preset.top_p = preset.top_p ?? defaultApiPreset.top_p;
             preset.max_tokens = preset.max_tokens ?? defaultApiPreset.max_tokens;
             preset.reasoning_effort = preset.reasoning_effort ?? defaultApiPreset.reasoning_effort;
@@ -195,30 +197,6 @@ export const SettingsService = {
         extStates.ExtBlocks_settings = extensionSettings.ExtBlocks;
         extStates.current_set = extStates.ExtBlocks_settings.sets[extStates.ExtBlocks_settings.active_set_idx];
         extStates.api_preset = extStates.ExtBlocks_settings.api_presets[extStates.ExtBlocks_settings.active_api_preset];
-        extStates.connection_profile = extensionSettings.connectionManager.profiles.find(p => p.name === extStates.api_preset.connection_profile);
-
-        if (!extensionSettings.connectionManager.profiles.length) {
-            this.createDefaultConnectionProfile();
-            extStates.connection_profile = extensionSettings.connectionManager.profiles[0];
-            for (const preset of Object.values(extStates.ExtBlocks_settings.api_presets)) {
-                if (!preset.connection_profile) preset.connection_profile = extStates.connection_profile.name;
-            }
-            saveSettingsDebounced();
-        }
-    },
-
-    /**
-     * Creates a default connection profile if none exists.
-     */
-    createDefaultConnectionProfile() {
-        const profile = {
-            id: uuidv4(),
-            name: '[ExtBlocks] Default',
-            mode: 'cc',
-            api: 'openai',
-            model: 'gpt-5.2'
-        };
-        extensionSettings.connectionManager.profiles.push(profile);
     },
 
     /**

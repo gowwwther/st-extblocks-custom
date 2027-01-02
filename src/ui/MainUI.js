@@ -193,7 +193,8 @@ export const MainUI = {
             presetButtonContainer.on('mouseenter focus', () => {
                 const api = extStates.ExtBlocks_settings.api_presets[currentPreset];
                 if (api) {
-                    const label = [presetTitles[currentPreset], api.connection_profile, api.reasoning_effort].join(' · ');
+                    const target = api.connection_mode === 'direct' ? (api.direct?.model || 'Свой API') : api.connection_profile;
+                    const label = [presetTitles[currentPreset], target, api.reasoning_effort].join(' · ');
                     presetButtonContainer.attr('title', label);
                 }
             });

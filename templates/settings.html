@@ -11,6 +11,51 @@
 				<input type="checkbox" id="extblocks_is_enabled"><span>Enable ExtBlocks</span>
 			</label>
 
+            <section id="ExtBlocks-connection" aria-label="Подключение ExtBlocks">
+                <div class="ExtBlocks-connection-row">
+                    <select id="ExtBlocks-api-preset" class="text_pole" title="API Preset" aria-label="API Preset">
+                        <option value="big">Big</option>
+                        <option value="medium">Medium</option>
+                        <option value="small">Small</option>
+                    </select>
+                    <div class="ExtBlocks-connection-modes" role="group" aria-label="Источник подключения">
+                        <button type="button" data-mode="direct">Свой API</button>
+                        <button type="button" data-mode="profile">Профиль ST</button>
+                    </div>
+                </div>
+
+                <div id="ExtBlocks-profile" class="ExtBlocks-connection-row" hidden>
+                    <select id="ExtBlocks-proxy-connection-profile" class="text_pole" aria-label="Профиль подключения SillyTavern"></select>
+                    <button type="button" id="ExtBlocks-proxy-connection-profile-refresh" class="menu_button fa-solid fa-arrows-rotate" title="Обновить профили" aria-label="Обновить профили"></button>
+                </div>
+
+                <div id="ExtBlocks-direct" hidden>
+                    <div class="ExtBlocks-connection-row" id="ExtBlocks-model-row">
+                        <select id="ExtBlocks-model" class="text_pole" aria-label="Модель"></select>
+                        <button type="button" id="ExtBlocks-find" class="menu_button fa-solid fa-magnifying-glass" title="Поиск или ввод ID вручную" aria-label="Поиск или ввод ID вручную" aria-expanded="false" aria-controls="ExtBlocks-search-row"></button>
+                        <button type="button" id="ExtBlocks-refresh-models" class="menu_button fa-solid fa-arrows-rotate" title="Обновить список моделей" aria-label="Обновить список моделей"></button>
+                    </div>
+                    <div class="ExtBlocks-connection-row" id="ExtBlocks-search-row" hidden>
+                        <input type="search" id="ExtBlocks-model-search" class="text_pole" placeholder="Поиск или точный ID модели" aria-label="Поиск или точный ID модели" autocomplete="off" spellcheck="false">
+                        <button type="button" id="ExtBlocks-use-id" class="menu_button" title="Выбрать введённый ID модели">Задать ID</button>
+                    </div>
+                    <details id="ExtBlocks-credentials">
+                        <summary>Адрес и ключ<span id="ExtBlocks-host"></span></summary>
+                        <div id="ExtBlocks-reuse"></div>
+                        <label for="ExtBlocks-endpoint">Адрес API · OpenAI-совместимый</label>
+                        <input id="ExtBlocks-endpoint" type="url" class="text_pole" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false">
+                        <div class="ExtBlocks-connection-row">
+                            <label for="ExtBlocks-key">API-ключ</label>
+                            <label><input type="checkbox" id="ExtBlocks-no-key"> Без ключа</label>
+                        </div>
+                        <input id="ExtBlocks-key" type="password" class="text_pole" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Вставь ключ">
+                        <small id="ExtBlocks-key-info"></small>
+                        <button type="button" class="menu_button" id="ExtBlocks-connect">Сохранить и загрузить модели</button>
+                    </details>
+                    <small id="ExtBlocks-connection-status" role="status" aria-live="polite"></small>
+                </div>
+            </section>
+
             <div class="ExtBlocks-preset">
                 <strong for="ExtBlocks-preset-actions">
                     ExtBlocks Preset:
@@ -36,29 +81,6 @@
             </div>
 
             <div id="ExtBlocks-proxy" style="display:none;">
-                <div class="flex-container flexFlowColumn">
-                    <label for="ExtBlocks-api-preset">
-                        API Preset:
-                    </label>
-                    <select id="ExtBlocks-api-preset" class="text_pole">
-                        <option value="big">Big</option>
-                        <option value="medium">Medium</option>
-                        <option value="small">Small</option>
-                    </select>
-                </div>
-
-                <div class="flex-container flexFlowColumn">
-                    <label for="ExtBlocks-proxy-connection-profile">
-                        Connection Profile:
-                    </label>
-                    <div class="flex-container">
-                        <select id="ExtBlocks-proxy-connection-profile" class="text_pole"></select>
-                        <div id="ExtBlocks-proxy-connection-profile-refresh" class="menu_button menu_button_icon fa-solid fa-arrows-rotate" title="Refresh connection profiles list"></div>
-                    </div>
-                </div>
-
-                <hr>
-
                 <div class="flex-container">
                     <input type="checkbox" id="ExtBlocks-proxy-stream"><span>Stream</span>
                 </div>

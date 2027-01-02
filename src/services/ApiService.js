@@ -5,6 +5,8 @@ import { extStates } from '../core/state.js';
 import { MessageRole, defaultExtPrefix } from '../core/constants.js';
 import { SettingsService } from './SettingsService.js';
 import { applyRequestParameters } from './RequestParameters.js';
+import { directRequest } from './DirectConnection.js';
+import { ConnectionUI } from '../ui/ConnectionUI.js';
 import { DebugService } from './DebugService.js';
 
 const { getRequestHeaders, extensionSettings } = SillyTavern.getContext();
@@ -69,6 +71,7 @@ export const ApiService = {
         await SettingsService.refreshSettings();
         const preset = extStates.api_preset;
         this.refreshConnectionProfiles();
+        ConnectionUI.render();
         $('#ExtBlocks-proxy-temperature').val(preset.temperature);
         $('#ExtBlocks-proxy-topp').val(preset.top_p);
         $('#ExtBlocks-proxy-maxtokens').val(preset.max_tokens);
@@ -91,7 +94,7 @@ export const ApiService = {
      * Refreshes the connection profiles list in the UI.
      */
     refreshConnectionProfiles() {
-        const connection_profile_names = extensionSettings.connectionManager.profiles.map(obj => obj.name);
+        const connection_profile_names = (extensionSettings.connectionManager?.profiles ?? []).map(obj => obj.name);
         const select = $('#ExtBlocks-proxy-connection-profile');
         select.empty();
         connection_profile_names.forEach(function(option) {
@@ -131,9 +134,13 @@ export const ApiService = {
 
     /** A missing profile must never silently redirect prompts to another API. */
     getConnectionProfile(apiPreset = extStates.api_preset) {
-        const matches = extensionSettings.connectionManager.profiles.filter(p => p.name === apiPreset.connection_profile);
+        if (apiPreset.connection_mode === 'direct') {
+            if (!apiPreset.direct?.model) throw new Error('Выбери модель в ExtBlocks → Свой API для этой батарейки.');
+            return { name: 'Свой API', api: 'custom', model: apiPreset.direct.model };
+        }
+        const matches = (extensionSettings.connectionManager?.profiles ?? []).filter(p => p.name === apiPreset.connection_profile);
         if (matches.length !== 1) {
-            throw new Error('Профиль подключения отсутствует или его имя повторяется. Проверь API Settings в ExtBlocks.');
+            throw new Error('Профиль подключения отсутствует или его имя повторяется. Проверь «Профиль ST» в ExtBlocks.');
         }
         return matches[0];
     },
@@ -204,13 +211,17 @@ export const ApiService = {
             generate_data['top_p'] = top_p;
         }
 
-        const proxy_preset = proxies.find(p => p.name === connection_profile.proxy);
+        const proxy_preset = connection_profile.proxy && proxies.find(p => p.name === connection_profile.proxy);
         if (proxy_preset && cc_source !== chat_completion_sources.OPENROUTER) {
             generate_data['reverse_proxy'] = proxy_preset.url;
             generate_data['proxy_password'] = proxy_preset.password;
         }
 
-        this.applyConnectionProfileData(generate_data, connection_profile, cc_source);
+        if (preset.connection_mode === 'direct') {
+            Object.assign(generate_data, directRequest(preset.direct));
+        } else {
+            this.applyConnectionProfileData(generate_data, connection_profile, cc_source);
+        }
 
         if (!cc_source || !generate_data.model) {
             throw new Error('У профиля ExtBlocks должны быть сохранены API и модель.');
@@ -241,6 +252,7 @@ export const ApiService = {
         DebugService.recordAction('generateBlocks', {
             api_preset_name: apiPresetName || extStates.ExtBlocks_settings?.active_api_preset,
         });
+        const direct = preset.connection_mode === 'direct';
         const debugRequestId = DebugService.recordRequest({
             apiPresetName,
             preset,
@@ -295,13 +307,16 @@ export const ApiService = {
                 data = await response.json();
 
                 if (data.error) {
-                    const errorMessage = data.error.message || response.statusText || 'API returned an error';
+                    // Providers may echo parts of a credential in an error message.
+                    const errorMessage = direct
+                        ? 'Свой API вернул ошибку. Проверь адрес, ключ и модель.'
+                        : data.error.message || response.statusText || 'API returned an error';
                     DebugService.recordError(errorMessage, {
                         stage: 'api-response',
                         response_status: response.status,
                         response_status_text: response.statusText,
-                        provider_error_type: data.error.type,
-                        provider_error_code: data.error.code,
+                        provider_error_type: direct ? undefined : data.error.type,
+                        provider_error_code: direct ? undefined : data.error.code,
                     }, debugRequestId);
                     toastr.error(errorMessage, 'API returned an error');
                     throw new Error(errorMessage);
@@ -310,7 +325,7 @@ export const ApiService = {
 
             return data;
         } else {
-            const responseError = await this.readResponseError(response);
+            const responseError = direct ? null : await this.readResponseError(response);
             const errorMessage = responseError?.error?.message || responseError?.message || response.statusText || `HTTP ${response.status}`;
             DebugService.recordError(errorMessage, {
                 stage: 'http-response',

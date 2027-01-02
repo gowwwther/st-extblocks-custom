@@ -12,13 +12,25 @@ https://github.com/gowwwther/st-extblocks-custom
 
 Если у вас уже установлен ExtBlocks, сохраните копию пресетов и отключите старое расширение перед включением этой версии. Обе версии используют одни и те же настройки.
 
+## Подключение внутри ExtBlocks
+
+1. Вверху ExtBlocks выберите батарейку **Big**, **Medium** или **Small** и нажмите **Свой API**.
+2. Введите адрес OpenAI-совместимого API, например `https://api.example.com/v1`, и ключ без префикса `Bearer`. Для локального сервера без авторизации отметьте **Без ключа**.
+3. Нажмите **Сохранить и загрузить модели**. Выберите модель из списка. Выбор сохранится сразу.
+
+При следующей смене модели достаточно открыть список вверху. Круговые стрелки обновляют список, лупа открывает поиск. Если сервер не отдаёт `/models`, введите точный ID через лупу и нажмите **Задать ID**. Генерация использует `/chat/completions`.
+
+Чтобы использовать тот же адрес и ключ для другой батарейки, выберите её, откройте **Свой API → Адрес и ключ** и нажмите **Взять из Big** (или другой батарейки). Копируется и текущая модель. Дальше модели можно менять независимо. У каждой батарейки остаются свои параметры генерации. Кнопка **Профиль ST** возвращает сохранённый профиль Таверны.
+
+В версиях SillyTavern с поддержкой Custom Providers ключ сохраняется отдельной записью в хранилище ST. В настройках расширения хранится ссылка на эту запись. Замена ключа создаёт новую запись и сохраняет старую для других батареек. На старых версиях ST ключ остаётся в памяти до перезагрузки страницы. При смене адреса ключ нужно ввести заново.
+
 ## Избранное
 
 В разделе **Preset blocks** нажмите звезду рядом с названием блока и откройте вкладку **Избранное**. Отметки сохраняются отдельно для каждого набора. Фильтр не меняет порядок генерации и состояние блоков. Для сортировки откройте вкладку **Все**.
 
 ## Reasoning Effort
 
-В **ExtBlocks → API Settings** выберите профиль подключения и уровень для Big, Medium или Small. Полная батарейка у блока означает Big, половина — Medium, пустая — Small. Кнопка под списком уровней копирует выбранный уровень во все три пресета и сохраняет остальные параметры каждого из них.
+Выберите Big, Medium или Small вверху ExtBlocks и задайте уровень в **API Settings → Reasoning Effort**. Полная батарейка у блока означает Big, половина — Medium, пустая — Small. Кнопка под списком уровней копирует выбранный уровень во все три пресета и сохраняет остальные параметры каждого из них.
 
 Можно использовать Gemini с Low в чате и Opus или DeepSeek с Max для блоков. Настройки Custom из активного чата не подставляются в запросы блоков. Блоки с разными API-пресетами отправляются отдельными запросами. Новые пресеты получают Max. Режим Auto оставляет выбор уровня за API. Доступные уровни зависят от модели и версии серверного адаптера SillyTavern.
 
@@ -91,13 +103,11 @@ The extension is enabled by toggling the `Enable ExtBlocks` checkbox.
 
 The extension uses its own API settings for block generation, separate from the main chat settings. This allows you to use different models, accounts, or services.
 
-The settings have been migrated to use SillyTavern's **Connection Profiles**. A Connection Profile combines the API source (e.g., OpenAI, Claude), model, and proxy into a single profile. You can manage these in the main `API Settings` panel.
+Choose `Big`, `Medium` or `Small` at the top of ExtBlocks. Each preset can use its own connection and model.
 
-ExtBlocks provides three configurable **API Presets**: `Big`, `Medium`, and `Small`. Each preset can be configured with its own Connection Profile and generation parameters (temperature, streaming, etc.).
-
-**Configuration Steps:**
-1.  **Configure API Presets**: In the `API Settings` section within the ExtBlocks panel, use the dropdown to select and configure each preset (`Big`, `Medium`, `Small`). For each one, choose a **Connection Profile** from your SillyTavern setup and adjust other settings as needed.
-2.  **Assign Presets to Blocks**: Each block configuration now includes a preset selector icon (a battery icon). You can click this icon to cycle through and assign one of the three API presets to that specific block.
+- **Свой API** accepts an OpenAI-compatible base URL and API key. Save to load models, then switch models directly in the dropdown. Use the search button to filter the list or enter an exact model ID if discovery is unavailable. ST versions without Custom Providers support require entering the key again after reloading the page.
+- **Профиль ST** uses a saved SillyTavern Connection Profile. Existing profile selections are preserved.
+- **API Settings** controls generation parameters for the selected preset. Click the battery icon on a block to assign its preset.
 
 This system allows for flexible resource management. For example, you can use a powerful model (the `Big` preset) for complex, creative blocks, and a faster, cheaper model (the `Small` preset) for simple, frequent blocks.
 

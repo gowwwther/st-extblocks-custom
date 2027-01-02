@@ -1,8 +1,8 @@
 const { extensionSettings } = SillyTavern.getContext();
 
 const defaultConnectionProfileName =
-    extensionSettings.connectionManager.profiles.find(p => p.id === extensionSettings.connectionManager.selectedProfile)?.name
-    ?? extensionSettings.connectionManager.profiles[0]?.name
+    extensionSettings.connectionManager?.profiles?.find(p => p.id === extensionSettings.connectionManager.selectedProfile)?.name
+    ?? extensionSettings.connectionManager?.profiles?.[0]?.name
     ?? '';
 
 export const defaultApiPreset = {
